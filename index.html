@@ -1,0 +1,65 @@
+let wheel = document.getElementById("wheel");
+    let spinning = false;
+    let gifts = [];
+
+    function showPage(page) {
+      document.querySelectorAll("main").forEach(m => m.classList.remove("active"));
+      document.getElementById(page).classList.add("active");
+      document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+      document.getElementById("nav-" + page).classList.add("active");
+      document.getElementById("page-title").innerText = page;
+      if (page === "gifts") renderGifts();
+    }
+
+    function updateBet(val) {
+      bet = val;
+      document.getElementById("bet-value").innerText = val;
+    }
+
+    function spin() {
+      if (spinning) return;
+      if (balance < bet) {
+        alert("Недостаточно средств!");
+        return;
+      }
+      spinning = true;
+      balance -= bet;
+      updateBalance();
+
+      let deg = 3600 + Math.floor(Math.random() * 360);
+      wheel.style.transform = "rotate(" + deg + "deg)";
+
+      setTimeout(() => {
+        spinning = false;
+        let prize = ["NFT Подарок 🎁", "Ничего ❌", "Большой приз 💎", "Малый приз ⭐"][Math.floor(Math.random()*4)];
+        if (prize !== "Ничего ❌") {
+          gifts.push(prize);
+          alert("Вы выиграли: " + prize);
+        } else {
+          alert("Увы, ничего :(");
+        }
+        renderGifts();
+      }, 4000);
+    }
+
+    function updateBalance() {
+      document.getElementById("balance").innerText = "Баланс: " + balance + "⭐";
+    }
+
+    function addFunds() {
+      balance += 100;
+      updateBalance();
+    }
+
+    function renderGifts() {
+      let list = document.getElementById("gifts-list");
+      if (gifts.length === 0) {
+        list.innerHTML = "У вас нету подарков";
+      } else {
+        list.innerHTML = gifts.map(g => "<div>" + g + "</div>").join("");
+      }
+    }
+  </script>
+
+</body>
+</html>
